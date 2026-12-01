@@ -30,7 +30,6 @@
         - astro-build.astro-vscode
         - cocopon.iceberg-theme
         - gamunu.opentofu
-        - github.copilot
         - github.vscode-github-actions
         - golang.go
         - hrst.yamaha-rt

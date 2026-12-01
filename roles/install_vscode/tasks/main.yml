@@ -32,8 +32,6 @@
         - gamunu.opentofu
         - github.vscode-github-actions
         - golang.go
-        - hrst.yamaha-rt
-        - hrst.yamaha-wlx
         - idleberg.applescript
         - ms-azuretools.vscode-docker
         - ms-ceintl.vscode-language-pack-ja

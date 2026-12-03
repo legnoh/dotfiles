@@ -7,7 +7,7 @@ Run these commands from zsh on macOS. The Ansible installer creates or updates `
 
 ```sh
 zsh -c "$(curl -fsSL https://ansible.lkj.io)"
-source "$HOME/.zprofile"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 zsh -c "$(curl -fsSL https://dot.lkj.io)"
 ```
 

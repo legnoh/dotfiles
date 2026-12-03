@@ -13,7 +13,6 @@
       community.general.homebrew:
         name:
           - ansible-lint
-          - uv
 
           # Go Tools: https://github.com/golang/vscode-go/wiki/tools
           - dlv

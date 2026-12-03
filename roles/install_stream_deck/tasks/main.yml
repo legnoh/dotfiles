@@ -1,0 +1,7 @@
+---
+
+- name: Install Elgato Stream Deck
+  community.general.homebrew_cask:
+    name: elgato-stream-deck
+    state: upgraded
+    sudo_password: "{{ ansible_facts['env']['BECOME_PASSWORD'] }}"

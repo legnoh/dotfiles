@@ -5,44 +5,48 @@
   roles:
     - role: install_macos_config
       when: ansible_facts["distribution"] == 'MacOSX'
-      tags: [install_macos_config]
+      tags: [required, install_macos_config]
 
     - role: install_zsh_config
-      tags: [install_zsh_config]
+      tags: [required, install_zsh_config]
 
     - role: install_ssh_config
-      tags: [install_ssh_config]
+      tags: [required, install_ssh_config]
 
     - role: install_core_brews
-      tags: [install_core_brews]
+      tags: [required, install_core_brews]
 
     - role: install_git_packages
-      tags: [install_git_packages]
+      tags: [required, install_git_packages]
 
     - role: install_go
-      tags: [install_go]
+      tags: [required, install_go]
 
     - role: install_node
-      tags: [install_node]
+      tags: [required, install_node]
+
+    - role: install_python
+      when: ansible_facts["distribution"] == 'MacOSX'
+      tags: [required, install_python, install_vscode, install_unifi_mcp_server, gui]
 
     - role: install_starship
-      tags: [install_starship]
+      tags: [required, install_starship]
 
     - role: install_lima
       when: ansible_facts["distribution"] == 'MacOSX'
-      tags: [install_lima]
+      tags: [required, install_lima]
 
     - role: install_docker_cli
       when: ansible_facts["distribution"] == 'MacOSX'
-      tags: [install_docker_cli]
+      tags: [required, install_docker_cli]
 
     - role: install_1password
       when: ansible_facts["distribution"] == 'MacOSX'
-      tags: [install_1password, gui]
+      tags: [install_1password, gui, mcp_server]
 
     - role: install_terminal_config
       when: ansible_facts["distribution"] == 'MacOSX'
-      tags: [install_terminal_config]
+      tags: [required, install_terminal_config]
 
     - role: install_office_casks
       when: ansible_facts["distribution"] == 'MacOSX'
@@ -60,9 +64,21 @@
       when: ansible_facts["distribution"] == 'MacOSX'
       tags: [install_vscode, gui]
 
+    - role: install_chatgpt
+      when: ansible_facts["distribution"] == 'MacOSX'
+      tags: [install_chatgpt, gui, mcp_server]
+
+    - role: install_unifi_mcp_server
+      when: ansible_facts["distribution"] == 'MacOSX'
+      tags: [install_unifi_mcp_server, mcp_server]
+
     - role: install_wavelink
       when: ansible_facts["distribution"] == 'MacOSX'
       tags: [install_wavelink, device_driver]
+
+    - role: install_stream_deck
+      when: ansible_facts["distribution"] == 'MacOSX'
+      tags: [install_stream_deck, device_driver]
 
     - role: install_dell_monitor_driver
       when: ansible_facts["distribution"] == 'MacOSX'

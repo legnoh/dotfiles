@@ -3,11 +3,17 @@
 
 [![Static Badge](https://img.shields.io/badge/anslble--galaxy-legnoh.dotfiles-blue?style=flat&logo=ansible)](https://galaxy.ansible.com/ui/repo/published/legnoh/dotfiles/)
 
+Run these commands from zsh on macOS. The Ansible installer creates or updates `.zprofile` with the Homebrew environment.
+
+```sh
+zsh -c "$(curl -fsSL https://ansible.lkj.io)"
+source "$HOME/.zprofile"
+zsh -c "$(curl -fsSL https://dot.lkj.io)"
 ```
-zsh -c "$(curl -L ansible.lkj.io)"
-source ~/.zprofile
-zsh -c "$(curl -L dot.lkj.io)"
-```
+
+Setup always includes the required roles. Toggle private apps, GUI apps, device software and drivers, or MCP servers by entering their numbers. All four groups are selected by default. Press Enter on an empty prompt to confirm.
+
+Selecting MCP servers also runs the 1Password and ChatGPT/Codex roles, which provide the 1Password CLI and Codex for UniFi MCP Server.
 
 ## goods
 
@@ -25,6 +31,7 @@ zsh -c "$(curl -L dot.lkj.io)"
   - Dell monitor driver(U4025QW)
   - Logi Options+
   - Elgato Wave Link
+  - Elgato Stream Deck
   - ScanSnap Home
   - ...
 - Deployed by: [Ansible](https://docs.ansible.com)

@@ -1,0 +1,13 @@
+---
+
+- name: Install ChatGPT and Codex applications
+  block:
+    - name: Install ChatGPT
+      community.general.homebrew_cask:
+        name: chatgpt
+        state: upgraded
+
+    - name: Install Codex binary
+      community.general.homebrew_cask:
+        name: codex
+        state: upgraded

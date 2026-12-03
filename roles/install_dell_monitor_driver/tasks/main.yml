@@ -6,12 +6,7 @@
       check_mode: false
       community.general.homebrew_tap:
         name: legnoh/etc
-
-    - name: Trust custom repos
-      check_mode: false
-      ansible.builtin.command:
-        cmd: brew trust legnoh/etc
-      changed_when: false
+        trust: true
 
     - name: Install driver app
       community.general.homebrew_cask:

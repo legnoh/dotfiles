@@ -1,0 +1,63 @@
+---
+
+- name: Install Unifi MCP Server
+  block:
+    - name: Install unifi-mcp-server using uv
+      ansible.builtin.command:
+        cmd: /opt/homebrew/bin/uv tool install unifi-mcp-server
+      register: install_unifi_mcp_server_uv_install_result
+      changed_when: "'already installed' not in install_unifi_mcp_server_uv_install_result.stderr"
+
+    - name: Find uv tool executable directory
+      ansible.builtin.command:
+        argv:
+          - /opt/homebrew/bin/uv
+          - tool
+          - dir
+          - --bin
+      register: install_unifi_mcp_server_uv_tool_bin_dir
+      changed_when: false
+
+    - name: Retrieve unifi-mcp-server API key from 1Password
+      ansible.builtin.command:
+        cmd: op item get "unifi-mcp-server(API key)" --fields label=password
+      register: install_unifi_mcp_server_api_key
+      changed_when: false
+      no_log: true
+
+    - name: Check whether unifi-mcp-server is registered with Codex
+      ansible.builtin.command:
+        argv:
+          - codex
+          - mcp
+          - get
+          - unifi
+      register: install_unifi_mcp_server_codex_registration
+      changed_when: false
+      failed_when: false
+
+    - name: Register unifi-mcp-server with Codex
+      ansible.builtin.command:
+        argv:
+          - codex
+          - mcp
+          - add
+          - unifi
+          - --env
+          - "UNIFI_API_TYPE=local"
+          - --env
+          - "UNIFI_LOCAL_HOST=unifi"
+          - --env
+          - "UNIFI_LOCAL_VERIFY_SSL=false"
+          - --env
+          - "UNIFI_API_KEY={{ install_unifi_mcp_server_api_key.stdout }}"
+          - --
+          - "{{ install_unifi_mcp_server_uv_tool_bin_dir.stdout }}/unifi-mcp-server"
+      changed_when: true
+      no_log: true
+      when: install_unifi_mcp_server_codex_registration.rc != 0
+
+    - name: Restrict Codex configuration permissions
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/.codex/config.toml"
+        mode: '0600'

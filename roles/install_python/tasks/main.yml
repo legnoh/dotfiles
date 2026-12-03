@@ -1,0 +1,8 @@
+---
+
+- name: Install Python and uv
+  community.general.homebrew:
+    name:
+      - python
+      - uv
+    state: upgraded

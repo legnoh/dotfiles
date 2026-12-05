@@ -2,10 +2,6 @@
 
 - name: Install 1Password
   block:
-    - name: Install mas-cli
-      community.general.homebrew:
-        name: mas
-        state: upgraded
 
     - name: Install 1Password & CLI
       community.general.homebrew_cask:
@@ -13,12 +9,6 @@
           - 1password
           - 1password-cli
         state: upgraded
-
-    - name: Install 1 Password for Safari extension
-      when: not ansible_check_mode
-      community.general.mas:
-        id: 1569813296 # 1 Password for Safari
-        state: latest
 
     - name: Copy SSH config file
       ansible.builtin.import_role:

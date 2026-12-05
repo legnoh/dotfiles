@@ -5,10 +5,5 @@
     - name: Install runtime
       community.general.homebrew:
         name:
-          - node@{{ install_node_version }}
+          - node
         state: upgraded
-
-    - name: Link Node.js version
-      ansible.builtin.command:
-        cmd: brew link --force --overwrite node@{{ install_node_version }}
-      changed_when: true

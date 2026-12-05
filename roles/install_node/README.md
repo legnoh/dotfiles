@@ -8,11 +8,7 @@ Install Node.js runtime.
 
 ## Role Variables
 
-| Variable                 | Required | Default | Choices         | Comments               |
-|--------------------------|----------|---------|-----------------|------------------------|
-| `install_node_version`   | false    | *1      | -               | desired node version   |
-
-- *1: Check in [defaults/main.yml](./defaults/main.yml)
+None
 
 ## Dependencies
 

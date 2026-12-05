@@ -55,9 +55,18 @@
           - "{{ install_unifi_mcp_server_uv_tool_bin_dir.stdout }}/unifi-mcp-server"
       changed_when: true
       no_log: true
-      when: install_unifi_mcp_server_codex_registration.rc != 0
+      when:
+        - not ansible_check_mode
+        - install_unifi_mcp_server_codex_registration.rc != 0
+
+    - name: Check whether Codex configuration exists
+      ansible.builtin.stat:
+        path: "{{ ansible_facts['env']['HOME'] }}/.codex/config.toml"
+      register: install_unifi_mcp_server_codex_config
+      when: ansible_check_mode
 
     - name: Restrict Codex configuration permissions
       ansible.builtin.file:
         path: "{{ ansible_facts['env']['HOME'] }}/.codex/config.toml"
         mode: '0600'
+      when: not ansible_check_mode or install_unifi_mcp_server_codex_config.stat.exists

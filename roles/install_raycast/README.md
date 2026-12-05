@@ -23,31 +23,14 @@ None
   - Snippets: ~/Downloads/snippets.yml
 - [ ] Config
   - General
-    - `Launch Raycast at login` → `true`
-    - `Show Raycast in menu bar` → `false`
-  - Extensions
-    - install
-      - 1Password
-      - Apple Reminders
-      - Google Translate
-        - `Primary Language` → `Japanese`
-        - `Secondary Language` → `English`
-      - JWT Decoder
-      - Unix Timestamp
-        - `Use UTC` → `false`
-      - Visual Studio Code
-    - disabled
-      - Browser
-      - Raycast AI
-      - Raycast Notes
-      - Raycast for Teams
-      - Screenshots
-      - Search Contacts
-      - Start Typing Practice
-      - Translate
-      - Window Management
-    - Hotkey
-      - Clipboard History: `⇧+⌘+V`
-      - Snippets → Search Snippets: `⇧+⌘+B`
-  - Advanced
-    - `Auto-switch Input Source` → `ABC`
+    - `Open at login` → `true`
+    - `Show in menu bar` → `false`
+  - ShortCuts
+    - Clipboard History: `⇧+⌘+V`
+    - Search Snippets: `⇧+⌘+B`
+  - Keyboard
+    - Auto-switch Input Source: `ABC`
+  - Browser
+    - Browser Extension: `false`
+  - Clipboard History
+    - Keep history for: `3 Months`

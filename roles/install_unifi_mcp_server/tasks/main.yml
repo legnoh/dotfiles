@@ -20,7 +20,7 @@
 
     - name: Retrieve unifi-mcp-server API key from 1Password
       ansible.builtin.command:
-        cmd: op item get "unifi-mcp-server(API key)" --fields label=password
+        cmd: op item get "unifi-mcp-server(API key)" --fields label=password --reveal
       register: install_unifi_mcp_server_api_key
       changed_when: false
       no_log: true

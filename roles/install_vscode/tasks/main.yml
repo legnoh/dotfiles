@@ -28,7 +28,6 @@
       loop:
         - astro-build.astro-vscode
         - cocopon.iceberg-theme
-        - gamunu.opentofu
         - github.vscode-github-actions
         - golang.go
         - idleberg.applescript
@@ -37,13 +36,13 @@
         - ms-python.python
         - ms-vscode-remote.remote-containers
         - ms-vscode.hexeditor
+        - opentofu.vscode-opentofu
         - redhat.ansible
         - redhat.vscode-yaml
-        - sswg.swift-lang
+        - swiftlang.swift-vscode
         - stripe.markdoc-language-support
         - tamasfe.even-better-toml
         - tyriar.sort-lines
-        - visualstudioexptteam.vscodeintellicode
         - vscode-icons-team.vscode-icons
 
     - name: Create VSCode conf directory
